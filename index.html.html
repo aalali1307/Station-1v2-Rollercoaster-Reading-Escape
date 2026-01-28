@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adventure Park C1 - Station 1: Rollercoaster Reading Escape</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            max-width: 1000px;
+            width: 100%;
+            padding: 30px;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #FF6347;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header h2 {
+            color: #FF6347;
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .emoji {
+            font-size: 48px;
+            margin: 10px 0;
+        }
+        
+        .team-input {
+            background: #FFE4B5;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .team-input input {
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #FF6347;
+            border-radius: 8px;
+            width: 250px;
+            max-width: 100%;
+        }
+        
+        .btn-start {
+            background: #FF6347;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-start:hover {
+            background: #FF4500;
+            transform: scale(1.05);
+        }
+        
+        .btn-start:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: scale(1);
+        }
+        
+        .story {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border-left: 5px solid #FF6347;
+            display: none;
+        }
+        
+        .story.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .story h2 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+        
+        .story p {
+            color: #333;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+        
+        .reading-text {
+            background: #F0F8FF;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #4169E1;
+            display: none;
+            line-height: 1.8;
+            font-size: 16px;
+            color: #333;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .reading-text.active {
+            display: block;
+        }
+        
+        .reading-text h3 {
+            color: #4169E1;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .reading-text p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+        
+        .quiz {
+            display: none;
+        }
+        
+        .quiz.active {
+            display: block;
+        }
+        
+        .progress-bar {
+            background: #ddd;
+            height: 8px;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: #FF6347;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .question {
+            background: #E8F4F8;
+            padding: 18px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #20B2AA;
+        }
+        
+        .question p {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+        
+        .question label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+            color: #555;
+            font-size: 14px;
+        }
+        
+        .question input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        
+        .question input[type="text"],
+        .question textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border: 1px solid #20B2AA;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+        
+        .question textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .upload-section {
+            margin-top: 15px;
+            padding: 15px;
+            background: #FFF8DC;
+            border-radius: 8px;
+            border: 2px dashed #FF6347;
+        }
+        
+        .upload-section h4 {
+            color: #FF6347;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .upload-section label {
+            background: #FF6347;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-section label:hover {
+            background: #FF4500;
+        }
+        
+        .upload-section input[type="file"] {
+            display: none;
+        }
+        
+        .uploaded-images {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .uploaded-images img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #FF6347;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .uploaded-images img:hover {
+            transform: scale(1.1);
+        }
+        
+        .btn-submit {
+            background: #FF6347;
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-submit:hover {
+            background: #FF4500;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 67, 0, 0.3);
+        }
+        
+        .btn-submit:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .result {
+            display: none;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 18px;
+            font-weight: bold;
+            animation: bounce 0.6s ease;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .result.success {
+            background: linear-gradient(135deg, #90EE90, #32CD32);
+            color: #228B22;
+            border: 3px solid #228B22;
+        }
+        
+        .result.fail {
+            background: linear-gradient(135deg, #FFB6C1, #FF69B4);
+            color: #DC143C;
+            border: 3px solid #DC143C;
+        }
+        
+        .ticket {
+            display: none;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border: 3px dashed #FF6347;
+            text-align: center;
+        }
+        
+        .ticket.active {
+            display: block;
+            animation: shake 0.5s ease;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-2deg); }
+            75% { transform: rotate(2deg); }
+        }
+        
+        .ticket h3 {
+            color: #FF6347;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+        
+        .ticket p {
+            color: #333;
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+        
+        .timer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #FF6347;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 18px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .tip {
+            background: #DDA0DD;
+            color: #4B0082;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 4px solid #4B0082;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .hint {
+            background: #FFFACD;
+            color: #FF6347;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 13px;
+            font-style: italic;
+            border-left: 4px solid #FF6347;
+        }
+        
+        .score-display {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+            color: #FF6347;
+        }
+        
+        .btn-restart {
+            background: #4169E1;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-restart:hover {
+            background: #1E90FF;
+        }
+        
+        .image-preview-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .image-preview-modal.active {
+            display: flex;
+        }
+        
+        .image-preview-modal img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+        }
+        
+        .close-preview {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .emoji {
+                font-size: 36px;
+            }
+            
+            .team-input input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="timer" id="timer">⏱️ 15:00</div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="emoji">🎢</div>
+            <h1>Adventure Park C1</h1>
+            <h2>Station 1: Rollercoaster Reading Escape</h2>
+            <p>10 Fragen + Foto-Upload = Achterbahn frei!</p>
+        </div>
+        
+        <!-- TEAM INPUT SECTION -->
+        <div id="teamInputSection" class="team-input">
+            <h3>👥 Teamname</h3>
+            <input type="text" id="teamname" placeholder="z.B. Team Turbo, Die Adler, etc." maxlength="50">
+            <br>
+            <button class="btn-start" onclick="startGame()">🚀 Spiel starten!</button>
+        </div>
+        
+        <!-- STORY SECTION -->
+        <div id="storySection" class="story">
+            <h2>📖 Die Geschichte</h2>
+            <p>
+                Willkommen im Adventure Park! Ihr seid im Park gefangen – die Achterbahn (Rollercoaster) 
+                ist der einzige Ausweg! Aber sie ist verschlossen und wartet auf C1-Lesen-Experten. 
+                <br><br>
+                <strong>Eure Mission:</strong> Beantwortet <strong>10 Fragen</strong> zum Text richtig. 
+                Bei den offenen Fragen müsst ihr eure handschriftlichen Antworten fotografieren und hochladen. 
+                Das KI-System wird eure Antworten überprüfen – seid ehrlich und gründlich! 
+                <br><br>
+                ⏱️ Ihr habt <strong>15 Minuten</strong>. Je mehr richtig, desto schneller dreht sich die Achterbahn 
+                und ihr entkommt! Los geht's!
+            </p>
+        </div>
+        
+        <!-- READING TEXT SECTION -->
+        <div id="readingSection" class="reading-text">
+            <h3>📰 Text zum Lesen (C1-Niveau)</h3>
+            <p>
+                <strong>Abenteuerparks – Spaß, Sicherheit und Nachhaltigkeit</strong>
+            </p>
+            <p>
+                Abenteuerparks ziehen jährlich Millionen von Besuchern an, die den Nervenkitzel und die Spannung suchen. 
+                Doch hinter der glänzenden Fassade des Vergnügens verbergen sich ernsthafte Fragen zu Sicherheit 
+                und Umweltschutz.
+            </p>
+            <p>
+                In den letzten Jahren gab es mehrere Unfälle in verschiedenen Parks, die zu Verletzungen und in extremen 
+                Fällen sogar zu Todesfällen führten. Diese Vorfälle haben zu einer intensiven Debatte geführt. 
+                Experten und Sicherheitsbeauftragte fordern konsequent strengere Sicherheitskontrollen und regelmäßige 
+                Wartung aller Attraktionen. Die Parkbetreiber hingegen weisen darauf hin, dass sie bereits hohe 
+                Investitionen in modernste Sicherheitstechnik tätigen.
+            </p>
+            <p>
+                Einerseits bieten diese Parks unvergessliche Erlebnisse und tragen zur wirtschaftlichen Entwicklung 
+                bei. Andererseits überwiegen die Nachteile bei mangelnder Wartung und Kontrolle deutlich. Eine aktuelle 
+                Umfrage zeigt interessanterweise, dass 65% der Befragten weiterhin die Attraktionen besuchen würden, 
+                trotz bekannter Gefahren – ein Phänomen, das Psychologen als „Thrill-Seeking-Verhalten" bezeichnen.
+            </p>
+            <p>
+                Dennoch plädieren Umweltschützer und Nachhaltigkeitsexperten dafür, dass Parks noch nachhaltiger werden sollten, 
+                um ihre CO₂-Emissionen zu reduzieren. Dies könnte durch den Einsatz erneuerbarer Energien, die Reduktion von 
+                Kunststoffmüll und die Erhaltung lokaler Ökosysteme erreicht werden.
+            </p>
+            <p>
+                Zusammenfassend lässt sich sagen, dass Abenteuerparks weiterhin an Popularität zunehmen werden, 
+                es aber einer besseren Balance zwischen Vergnügen, Sicherheit und Umweltverantwortung bedarf.
+            </p>
+        </div>
+        
+        <!-- QUIZ SECTION -->
+        <div id="quizSection" class="quiz">
+            <h2 style="color: #FF6347; margin-bottom: 10px;">❓ 10 Fragen beantworten</h2>
+            <p style="color: #666; margin-bottom: 15px;">Fortschritt: <span id="questionNumber">0</span> / 10</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            
+            <!-- MCQ Questions 1-6 -->
+            <div class="question">
+                <p>1️⃣ Hauptaussage des Textes?</p>
+                <label><input type="radio" name="q1" value="a"> Abenteuerparks sind immer völlig sicher.</label>
+                <label><input type="radio" name="q1" value="b"> Abenteuerparks bieten Spaß, haben aber Sicherheits- und Umweltfragen.</label>
+                <label><input type="radio" name="q1" value="c"> Parks sollten sofort geschlossen werden.</label>
+            </div>
+            
+            <div class="question">
+                <p>2️⃣ Was fordern Experten?</p>
+                <label><input type="radio" name="q2" value="a"> Weniger Kontrollen und schnellere Attraktionen.</label>
+                <label><input type="radio" name="q2" value="b"> Strengere Sicherheitskontrollen und regelmäßige Wartung.</label>
+                <label><input type="radio" name="q2" value="c"> Höhere Eintrittspreise für bessere Gewinne.</label>
+            </div>
+            
+            <div class="question">
+                <p>3️⃣ Welches Prozent würde trotz Gefahren die Parks besuchen?</p>
+                <label><input type="radio" name="q3" value="a"> 35%</label>
+                <label><input type="radio" name="q3" value="b"> 65%</label>
+                <label><input type="radio" name="q3" value="c"> 100%</label>
+            </div>
+            
+            <div class="question">
+                <p>4️⃣ Wie viele Absätze hat der Text?</p>
+                <label><input type="radio" name="q4" value="a"> 3</label>
+                <label><input type="radio" name="q4" value="b"> 4</label>
+                <label><input type="radio" name="q4" value="c"> 5</label>
+            </div>
+            
+            <div class="question">
+                <p>5️⃣ Was könnten Parks für Nachhaltigkeit tun?</p>
+                <label><input type="radio" name="q5" value="a"> Nichts, sie sind zu teuer.</label>
+                <label><input type="radio" name="q5" value="b"> Erneuerbare Energien, Kunststoffmüll-Reduktion, Ökosysteme schützen.</label>
+                <label><input type="radio" name="q5" value="c"> Eintrittspreise erhöhen.</label>
+            </div>
+            
+            <div class="question">
+                <p>6️⃣ Wer sind die Parkbetreiber in diesem Text?</p>
+                <label><input type="radio" name="q6" value="a"> Sie lehnen alle Sicherheit ab.</label>
+                <label><input type="radio" name="q6" value="b"> Sie investieren in modernste Sicherheitstechnik.</label>
+                <label><input type="radio" name="q6" value="c"> Sie kümmern sich nicht um Sicherheit.</label>
+            </div>
+            
+            <!-- OPEN QUESTIONS WITH IMAGE UPLOAD 7-10 -->
+            <div class="question">
+                <p>7️⃣ Was ist „Thrill-Seeking-Verhalten"? Schreibt 2-3 Sätze, fotografiert eure Antwort.</p>
+                <textarea id="q7" placeholder="Schreibt eure Antwort hier oder fotografiert sie..."></textarea>
+                <div class="upload-section">
+                    <h4>📸 Foto hochladen (optional)</h4>
+                    <label for="upload7">Kamera / Galerie</label>
+                    <input type="file" id="upload7" accept="image/*" onchange="handleImageUpload(7, this)">
+                    <div class="uploaded-images" id="images7"></div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p>8️⃣ Nennt 2 Sicherheitsprobleme aus dem Text. Fotografiert eure Notizen.</p>
+                <textarea id="q8" placeholder="Schreibt eure Antwort hier oder fotografiert sie..."></textarea>
+                <div class="upload-section">
+                    <h4>📸 Foto hochladen (optional)</h4>
+                    <label for="upload8">Kamera / Galerie</label>
+                    <input type="file" id="upload8" accept="image/*" onchange="handleImageUpload(8, this)">
+                    <div class="uploaded-images" id="images8"></div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p>9️⃣ Was ist die Position der Umweltschützer? (1-2 Sätze). Fotografiert eure Antwort.</p>
+                <textarea id="q9" placeholder="Schreibt eure Antwort hier oder fotografiert sie..."></textarea>
+                <div class="upload-section">
+                    <h4>📸 Foto hochladen (optional)</h4>
+                    <label for="upload9">Kamera / Galerie</label>
+                    <input type="file" id="upload9" accept="image/*" onchange="handleImageUpload(9, this)">
+                    <div class="uploaded-images" id="images9"></div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p>🔟 Welche Lesestrategie hat euch geholfen? (1-2 Sätze). Fotografiert eure Strategie-Notiz.</p>
+                <textarea id="q10" placeholder="z.B. Schlüsselwörter markieren, Absätze überfliegen..."></textarea>
+                <div class="upload-section">
+                    <h4>📸 Foto hochladen (optional)</h4>
+                    <label for="upload10">Kamera / Galerie</label>
+                    <input type="file" id="upload10" accept="image/*" onchange="handleImageUpload(10, this)">
+                    <div class="uploaded-images" id="images10"></div>
+                </div>
+            </div>
+            
+            <button class="btn-submit" onclick="checkAnswers()">🎯 Achterbahn freischalten!</button>
+        </div>
+        
+        <!-- RESULT SECTION -->
+        <div id="resultSection" class="result"></div>
+        
+        <!-- TICKET SECTION -->
+        <div id="ticketSection" class="ticket">
+            <h3>🎫 Euer Park-Ticket!</h3>
+            <p id="ticketText"></p>
+            <button class="btn-restart" onclick="restartGame()">🔄 Nochmal spielen</button>
+        </div>
+    </div>
+    
+    <!-- IMAGE PREVIEW MODAL -->
+    <div class="image-preview-modal" id="previewModal">
+        <span class="close-preview" onclick="closePreview()">&times;</span>
+        <img id="previewImage" src="" alt="Preview">
+    </div>
+    
+    <script>
+        let startTime;
+        let timerInterval;
+        const uploadedImages = {
+            7: [], 8: [], 9: [], 10: []
+        };
+        
+        function startGame() {
+            const teamname = document.getElementById('teamname').value.trim();
+            if (teamname === '') {
+                alert('❌ Bitte gebt einen Teamnamen ein!');
+                return;
+            }
+            
+            document.getElementById('teamInputSection').style.display = 'none';
+            document.getElementById('storySection').classList.add('active');
+            document.getElementById('readingSection').classList.add('active');
+            document.getElementById('quizSection').classList.add('active');
+            
+            startTime = Date.now();
+            updateTimer();
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+        
+        function updateTimer() {
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            const remaining = Math.max(0, 900 - elapsed);
+            const mins = Math.floor(remaining / 60);
+            const secs = remaining % 60;
+            document.getElementById('timer').textContent = `⏱️ ${mins}:${secs.toString().padStart(2, '0')}`;
+            
+            if (remaining === 0) {
+                clearInterval(timerInterval);
+                alert('⏰ Zeit vorbei! Bitte antwortet jetzt!');
+            }
+        }
+        
+        function handleImageUpload(questionNum, input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedImages[questionNum].push(e.target.result);
+                    displayUploadedImages(questionNum);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function displayUploadedImages(questionNum) {
+            const container = document.getElementById('images' + questionNum);
+            container.innerHTML = '';
+            uploadedImages[questionNum].forEach((imgSrc, idx) => {
+                const img = document.createElement('img');
+                img.src = imgSrc;
+                img.onclick = () => showPreview(imgSrc);
+                container.appendChild(img);
+            });
+        }
+        
+        function showPreview(imgSrc) {
+            document.getElementById('previewImage').src = imgSrc;
+            document.getElementById('previewModal').classList.add('active');
+        }
+        
+        function closePreview() {
+            document.getElementById('previewModal').classList.remove('active');
+        }
+        
+        function checkAnswers() {
+            clearInterval(timerInterval);
+            
+            const teamname = document.getElementById('teamname').value;
+            const answers = {
+                q1: 'b', q2: 'b', q3: 'b', q4: 'c', q5: 'b', q6: 'b'
+            };
+            
+            let mcqScore = 0;
+            for (let i = 1; i <= 6; i++) {
+                if (document.querySelector(`input[name="q${i}"]:checked`)?.value === answers[`q${i}`]) {
+                    mcqScore++;
+                }
+            }
+            
+            // Check open questions
+            const openAnswers = {
+                q7: document.getElementById('q7').value.trim(),
+                q8: document.getElementById('q8').value.trim(),
+                q9: document.getElementById('q9').value.trim(),
+                q10: document.getElementById('q10').value.trim()
+            };
+            
+            let hasAllAnswers = true;
+            let openScore = 0;
+            
+            // Basic validation: at least 10 characters per open answer OR photo uploaded
+            for (let i = 7; i <= 10; i++) {
+                const answer = openAnswers[`q${i}`];
+                const hasPhoto = uploadedImages[i].length > 0;
+                
+                if ((answer.length >= 10 || hasPhoto) && answer.length >= 5) {
+                    openScore++;
+                } else if (answer.length === 0 && !hasPhoto) {
+                    hasAllAnswers = false;
+                }
+            }
+            
+            if (!hasAllAnswers && openScore < 4) {
+                alert('⚠️ Bitte beantwortet alle Fragen! (Text oder Foto)');
+                return;
+            }
+            
+            const totalScore = mcqScore + openScore;
+            const totalPossible = 10;
+            
+            const resultSection = document.getElementById('resultSection');
+            const ticketSection = document.getElementById('ticketSection');
+            
+            resultSection.style.display = 'block';
+            ticketSection.classList.add('active');
+            
+            if (totalScore >= 8) {
+                resultSection.classList.add('success');
+                resultSection.classList.remove('fail');
+                resultSection.innerHTML = `
+                    <div style="font-size: 48px; margin-bottom: 10px;">🎉🎢🎉</div>
+                    <div>Erfolg! Achterbahn freigeschaltet!</div>
+                    <div class="score-display">Score: ${totalScore}/10 ✅</div>
+                    <div class="tip">💡 Tipp: Überfliegen → Schlüsselwörter → Details → Zusammenfassen!</div>
+                `;
+            } else if (totalScore >= 5) {
+                resultSection.classList.remove('fail');
+                resultSection.classList.remove('success');
+                resultSection.style.background = 'linear-gradient(135deg, #FFD700, #FFA500)';
+                resultSection.style.color = '#333';
+                resultSection.innerHTML = `
+                    <div style="font-size: 36px; margin-bottom: 10px;">🎢⚡🎢</div>
+                    <div>Gut, aber nicht perfekt! Score: ${totalScore}/10</div>
+                    <div class="hint">Achterbahn dreht sich langsamer... Tipp: Lest nochmal die Absätze mit Schlüsselwörtern!</div>
+                `;
+            } else {
+                resultSection.classList.add('fail');
+                resultSection.classList.remove('success');
+                resultSection.innerHTML = `
+                    <div style="font-size: 36px; margin-bottom: 10px;">😅🎢😅</div>
+                    <div>Noch nicht ganz! Score: ${totalScore}/10</div>
+                    <div class="hint">Tipp: Konzentriert euch auf die Hauptpunkte und Zahlen!</div>
+                    <button class="btn-restart" onclick="location.reload()">🔄 Nochmal versuchen</button>
+                `;
+            }
+            
+            document.getElementById('ticketText').innerHTML = `
+                <strong>Team:</strong> ${teamname}<br>
+                <strong>Gesamtscore:</strong> ${totalScore}/10 ✅<br>
+                <strong>MC-Fragen:</strong> ${mcqScore}/6<br>
+                <strong>Offene Fragen:</strong> ${openScore}/4<br>
+                <strong>Fotos hochgeladen:</strong> ${Object.values(uploadedImages).reduce((a, b) => a + b.length, 0)}<br><br>
+                <strong>🎢 Die Achterbahn wartet auf dein Team!</strong>
+            `;
+        }
+        
+        function restartGame() {
+            location.reload();
+        }
+    </script>
+</body>
+</html>
